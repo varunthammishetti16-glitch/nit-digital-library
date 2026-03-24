@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - NIT Warangal Library</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2> Library</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="loadSection('overview')">
+                    <span class="icon"></span> Overview
+                </a>
+               <a href="#" class="nav-item" onclick="loadSection('issued-books')">
+                    <span class="icon"></span> Issued Books
+                </a>
+                <a href="#" class="nav-item" onclick="loadSection('search-books')">
+                    <span class="icon"></span> Search Books
+                </a>
+                <a href="#" class="nav-item" onclick="loadSection('popular-books')">
+                    <span class="icon"></span> Popular Books
+                </a>
+                <a href="#" class="nav-item" onclick="loadSection('bookmarks')">
+                    <span class="icon"></span> Bookmarks
+                </a>
+                <a href="#" class="nav-item" onclick="loadSection('fines')">
+                    <span class="icon"></span> Fines
+                </a>
+                <a href="#" class="nav-item" onclick="loadSection('notes')">
+                    <span class="icon"></span> My Notes
+                </a>
+                <a href="#" class="nav-item" onclick="loadSection('book-requests')">
+                    <span class="icon"></span> Book Requests
+                </a>
+                <a href="#" class="nav-item" onclick="loadSection('book-conditions')">
+                    <span class="icon"></span> Report Damage
+                </a>
+                <a href="#" class="nav-item" onclick="loadSection('reservations')">
+                    <span class="icon"></span> Reservations
+                </a>
+                <a href="#" class="nav-item" onclick="loadSection('ratings')">
+                    <span class="icon"></span> Book Ratings
+                </a>
+                <a href="#" class="nav-item" onclick="loadSection('profile')">
+                    <span class="icon"></span> Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-nav">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-info">
+                    <span id="user-name">Welcome</span>
+                    <div class="notification-bell">
+                        <span class="icon">🔔</span>
+                        <span id="notification-count" class="notification-count" style="display: none;">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Overview Section -->
+                <section id="overview" class="section active">
+                    <div class="overview-grid">
+                        <div class="info-card">
+                            <h3>Books Issued</h3>
+                            <p class="stat-number" id="stat-issued">0</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Books Due Soon</h3>
+                            <p class="stat-number" id="stat-due-soon">0</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Outstanding Fines</h3>
+                            <p class="stat-currency" id="stat-fines">₹0</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Overdue Books</h3>
+                            <p class="stat-number" id="stat-overdue">0</p>
+                        </div>
+                    </div>
+
+                    <div class="overview-section">
+                        <h2>Recent Activity</h2>
+                        <div id="recent-activity" class="activity-list">
+                            <p class="no-data">Loading...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Issued Books Section -->
+                <section id="issued-books" class="section">
+                    <h2>My Issued Books</h2>
+                    <div id="issued-books-list" class="books-list">
+                     <div id="issuedBooks"></div>
+                        <p class="no-data">Loading...</p>
+                    </div>
+                </section>
+
+                <!-- Search Books Section -->
+                <section id="search-books" class="section">
+                    <h2>Search Books</h2>
+                    <!-- <div class="search-container">
+                        <input type="text" id="search-query" placeholder="Search by title, author, or ISBN...">
+                        <button class="btn btn-primary" onclick="searchBooks()">Search</button>
+                    </div>
+                    <div id="search-results" class="books-list"></div>
+
+                    <div id="books" class="book-grid"></div>
+                     <script src="script.js"></script> -->
+                     <input type="text" placeholder="Search books..." onkeyup="searchBook(this.value)">
+                    <div id="books" class="book-grid"></div>
+                      <script src="script.js"></script>
+                </section>
+
+                <!-- Popular Books Section -->
+                <section id="popular-books" class="section">
+                    <h2>Popular Books in Library</h2>
+                    <div id="popular-books-list" class="books-list">
+                        <p class="no-data">Loading...</p>
+                    </div>
+                </section>
+
+                <!-- Bookmarks Section -->
+                <section id="bookmarks" class="section">
+                    <h2>My Bookmarks</h2>
+                    <div id="bookmarks-list" class="books-list">
+                        <p class="no-data">Loading...</p>
+                    </div>
+                </section>
+
+                <!-- Fines Section -->
+                <section id="fines" class="section">
+                    <h2>Fine Management</h2>
+                    <div class="fines-summary">
+                        <div class="fine-card">
+                            <h3>Outstanding Fine</h3>
+                            <p id="outstanding-fine" class="fine-amount">₹0</p>
+                        </div>
+                        <div class="fine-card">
+                            <h3>Total Fines Count</h3>
+                            <p id="fines-count">0</p>
+                        </div>
+                    </div>
+                    <div id="fines-list" class="fines-table">
+                        <p class="no-data">Loading...</p>
+                    </div>
+                </section>
+
+                <!-- Notes Section -->
+                <section id="notes" class="section">
+                    <h2>My Notes</h2>
+                    <div class="notes-container">
+                        <div id="notes-list" class="notes-list">
+                            <p class="no-data">Loading...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Book Requests Section -->
+                <section id="book-requests" class="section">
+                    <h2>Book Requests</h2>
+                    <button class="btn btn-primary" onclick="openBookRequestForm()">Request a Book</button>
+                    <div id="book-requests-list" class="requests-list">
+                        <p class="no-data">Loading...</p>
+                    </div>
+                </section>
+
+                <!-- Book Condition Reporting Section -->
+                <section id="book-conditions" class="section">
+                    <h2>Report Book Damage</h2>
+                    <button class="btn btn-primary" onclick="openConditionReportForm()">Report Damaged Book</button>
+                    <div id="book-conditions-list" class="conditions-list">
+                        <p class="no-data">No damage reports yet</p>
+                    </div>
+                </section>
+
+                <!-- Reservations Section -->
+                <section id="reservations" class="section">
+                    <h2>Book Reservations & Queue</h2>
+                    <div class="reservations-container">
+                        <div class="reservations-summary">
+                            <div class="reserve-card">
+                                <h3>Active Reservations</h3>
+                                <p id="active-reservations-count">0</p>
+                            </div>
+                            <div class="reserve-card">
+                                <h3>Books Awaited</h3>
+                                <p id="books-awaited-count">0</p>
+                            </div>
+                        </div>
+                        <div id="reservations-list" class="reservations-list">
+                            <p class="no-data">No active reservations</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Book Ratings Section -->
+                <section id="ratings" class="section">
+                    <h2>Book Ratings & Feedback</h2>
+                    <div id="ratings-list" class="ratings-list">
+                        <p class="no-data">No ratings yet</p>
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profile" class="section">
+                    <h2>My Profile</h2>
+                    <form id="profile-form" class="profile-form" onsubmit="updateProfile(event)">
+                        <div class="form-group">
+                            <label for="profile-first-name">First Name:</label>
+                            <input type="text" id="profile-first-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-last-name">Last Name:</label>
+                            <input type="text" id="profile-last-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-email">Email:</label>
+                            <input type="email" id="profile-email" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-phone">Phone:</label>
+                            <input type="tel" id="profile-phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-department">Department:</label>
+                            <input type="text" id="profile-department">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-semester">Semester:</label>
+                            <input type="number" id="profile-semester" min="1" max="8">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Book Details Modal -->
+    <div id="bookDetailsModal" class="modal">
+        <div class="modal-content modal-lg">
+            <span class="close" onclick="closeBookDetailsModal()">&times;</span>
+            <div id="bookDetailsContent"></div>
+        </div>
+    </div>
+
+    <!-- Issue Book Modal -->
+    <div id="issueBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeIssueBookModal()">&times;</span>
+            <h2>Issue Book</h2>
+            <form id="issueBookForm" onsubmit="issueBook(event)">
+                <input type="hidden" id="issue-book-id">
+                <button type="submit" class="btn btn-primary">Issue this Book</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Renewal Modal -->
+    <div id="renewalModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRenewalModal()">&times;</span>
+            <h2>Renew Book</h2>
+            <div id="renewalContent"></div>
+        </div>
+    </div>
+
+    <!-- Book Request Form Modal -->
+    <div id="bookRequestModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookRequestModal()">&times;</span>
+            <h2>Request a Book</h2>
+            <form id="bookRequestForm" onsubmit="submitBookRequest(event)">
+                <div class="form-group">
+                    <label for="request-title">Book Title:</label>
+                    <input type="text" id="request-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="request-author">Author:</label>
+                    <input type="text" id="request-author" required>
+                </div>
+                <div class="form-group">
+                    <label for="request-isbn">ISBN (optional):</label>
+                    <input type="text" id="request-isbn">
+                </div>
+                <div class="form-group">
+                    <label for="request-publisher">Publisher (optional):</label>
+                    <input type="text" id="request-publisher">
+                </div>
+                <div class="form-group">
+                    <label for="request-category">Category (optional):</label>
+                    <input type="text" id="request-category">
+                </div>
+                <div class="form-group">
+                    <label for="request-reason">Why do you need this book?</label>
+                    <textarea id="request-reason" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Book Condition Report Modal -->
+    <div id="conditionReportModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeConditionReportForm()">&times;</span>
+            <h2>Report Book Damage</h2>
+            <form id="conditionReportForm" onsubmit="submitConditionReport(event)">
+                <div class="form-group">
+                    <label for="report-book-id">Book (Search by title or ISBN):</label>
+                    <input type="text" id="report-book-id" placeholder="Search..." required>
+                    <div id="book-search-results" class="search-results-dropdown" style="display: none;"></div>
+                </div>
+                <div class="form-group">
+                    <label for="report-damage-type">Type of Damage:</label>
+                    <select id="report-damage-type" required>
+                        <option value="">Select damage type...</option>
+                        <option value="torn-pages">Torn Pages</option>
+                        <option value="broken-spine">Broken Spine</option>
+                        <option value="water-damage">Water Damage</option>
+                        <option value="stains">Stains/Marks</option>
+                        <option value="missing-pages">Missing Pages</option>
+                        <option value="loose-binding">Loose Binding</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="report-severity">Severity Level:</label>
+                    <select id="report-severity" required>
+                        <option value="">Select severity...</option>
+                        <option value="minor">Minor</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="severe">Severe</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="report-description">Description:</label>
+                    <textarea id="report-description" rows="4" placeholder="Describe the damage in detail..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="report-responsibility">Responsibility:</label>
+                    <select id="report-responsibility" required>
+                        <option value="">Who caused the damage?</option>
+                        <option value="library-fault">Library's Fault</option>
+                        <option value="my-fault">My Fault</option>
+                        <option value="unknown">Unknown</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Report</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Book Reservation Modal -->
+    <div id="reservationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeReservationModal()">&times;</span>
+            <h2>Book Reservation Queue</h2>
+            <div id="reservationContent"></div>
+        </div>
+    </div>
+
+    <!-- Book Rating Modal -->
+    <div id="ratingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRatingModal()">&times;</span>
+            <h2>Rate & Review Book</h2>
+            <form id="ratingForm" onsubmit="submitRating(event)">
+                <input type="hidden" id="rating-book-id">
+                <div class="form-group">
+                    <label for="rating-book-title">Book Title:</label>
+                    <input type="text" id="rating-book-title" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="rating-score">Rating (1-5 stars):</label>
+                    <div class="star-rating" id="star-rating-input">
+                        <span class="star" data-value="1">⭐</span>
+                        <span class="star" data-value="2">⭐</span>
+                        <span class="star" data-value="3">⭐</span>
+                        <span class="star" data-value="4">⭐</span>
+                        <span class="star" data-value="5">⭐</span>
+                    </div>
+                    <input type="hidden" id="rating-score">
+                </div>
+                <div class="form-group">
+                    <label for="rating-feedback">Academic Feedback:</label>
+                    <textarea id="rating-feedback" rows="4" placeholder="Share your thoughts about the book's academic value, clarity, usefulness, etc..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Rating</button>
+            </form>
+        </div>
+    </div>
+
+   
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

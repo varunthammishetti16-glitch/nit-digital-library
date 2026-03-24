@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NITW Library Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2a5298;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>NITW Digital Library</h2>
+
+    <form onsubmit="login(event)">
+        <input id="email" placeholder="Enter NITW Email" required>
+        <input id="password" type="password" placeholder="Password" required>
+        <button>Login</button>
+    </form>
+
+    <p id="role"></p>
+</div>
+
+<script src="api.js"></script>
+
+<script>
+function detectRole(email) {
+    if (email.includes("@student.nitw.ac.in")) return "student";
+    if (email.includes("@nitw.ac.in")) return "faculty";
+    return "unknown";
+}
+
+async function login(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const role = detectRole(email);
+    document.getElementById("role").innerText = "Role: " + role;
+
+    if (role === "unknown") {
+        alert("Use valid NITW email");
+        return;
+    }
+
+    const res = await postData('/login', {
+        reg_number: email,
+        password: password
+    });
+
+    if (res.success) {
+        localStorage.setItem("authToken", res.token);
+        localStorage.setItem("student", JSON.stringify(res.user));
+        localStorage.setItem("role", role);
+
+        window.location = "dashboard.html";
+    } else {
+        alert("Invalid login");
+    }
+}
+</script>
+
+</body>
+</html>

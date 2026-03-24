@@ -1,0 +1,47 @@
+
+.note-creator {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+}
+#note-text {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+.note-controls {
+    display: flex;
+    justify-content: space-between;
+}
+.note-item {
+    border-left: 5px solid #007bff;
+    position: relative;
+}
+.note-item.pinned {
+    border-left-color: #ffc107;
+    background: #fffdf5;
+}
+.badge {
+    background: #e9ecef;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+.rating-form select, .rating-form textarea {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+.star-input { margin: 10px 0; font-weight: bold; }
+.review-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+.stars { color: #ffc107; }
